@@ -1,9 +1,9 @@
 --[[
-	ZentUI v1.3.5 ~ by Aero
+	Zentilfy v1.3.5 ~ by aerobaaahh
 
 	MIT License
 
-	Copyright (c) 2026 Aero
+	Copyright (c) 2026 aerobaaahh
 
 	Permission is hereby granted, free of charge, to any person obtaining a copy
 	of this software and associated documentation files (the "Software"), to deal
@@ -34,15 +34,15 @@ local TextService = game:GetService("TextService")
 local ContentProvider = game:GetService("ContentProvider")
 
 local genv = (getgenv and getgenv()) or _G
-if genv.NextUI and genv.NextUI.Destroy then
-	pcall(genv.NextUI.Destroy, genv.NextUI)
+if genv.Zentilfy and genv.Zentilfy.Destroy then
+	pcall(genv.Zentilfy.Destroy, genv.Zentilfy)
 end
 
 local function C(r, g, b) return Color3.fromRGB(r, g, b) end
 
-local INTRO_ICON = "https://diser.me/nextui/next.png"
+local INTRO_ICON = "rbxthumb://type=Asset&id=86230159048468&w=420&h=420"
 local INTRO_TITLE = "Zentilfy"
-local INTRO_SUBTITLE = "UI by Aerobaahhhh"
+local INTRO_SUBTITLE = "Made by aerobaaahh"
 
 local Themes = {
 	Crimson = { Window = C(19, 19, 19), Side = C(14, 14, 14), Panel = C(17, 17, 17), Card = C(13, 13, 13), Element = C(27, 27, 27), Hover = C(38, 38, 38), Border = C(7, 7, 7), Accent = C(255, 24, 24), Text = C(240, 240, 240), Sub = C(112, 112, 112), Off = C(34, 34, 34) },
@@ -67,7 +67,7 @@ end
 
 local ThemeOrder = { "Rose", "Crimson", "Onyx", "Dark", "Darker", "Light", "Aqua", "Lagoon", "Amethyst", "Emerald", "Toxic", "Noir" }
 
-local NextUI = {
+local Zentilfy = {
 	Version = "1.3.5",
 	Flags = {},
 	Options = {},
@@ -94,7 +94,7 @@ local TitleSmall = {
 }
 local function TC(s)
 	s = tostring(s == nil and "" or s)
-	if NextUI.TitleCase == false then return s end
+	if Zentilfy.TitleCase == false then return s end
 	local total = 0
 	for _ in s:gmatch("%S+") do total = total + 1 end
 	local n, force = 0, true
@@ -120,7 +120,7 @@ end
 local T = { Font = Enum.Font.BuilderSansMedium, FontBold = Enum.Font.BuilderSansBold, FontBlack = Enum.Font.BuilderSansExtraBold }
 for k, v in pairs(Themes.Rose) do T[k] = v end
 T.OnAccent = Color3.new(1, 1, 1)
-NextUI.Theme = T
+Zentilfy.Theme = T
 
 local GLASS_KEYS = { Window = true, Side = true, Panel = true, Card = true, Element = true }
 local Lighting = game:GetService("Lighting")
@@ -136,7 +136,7 @@ local function glassAlpha(key, base)
 	if not g or not g[key] then return base end
 	return base + (1 - base) * g[key]
 end
-NextUI.GlassAlpha = glassAlpha
+Zentilfy.GlassAlpha = glassAlpha
 
 local BLUR_DIST = 0.001
 local CORNER_STEPS = 8
@@ -147,7 +147,7 @@ local blurSlots = {}
 
 local function newSlot()
 	local part = Instance.new("Part")
-	part.Name = "NextUI_Glass"
+	part.Name = "Zentilfy_Glass"
 	part.Color = Color3.new(0, 0, 0)
 	part.Material = Enum.Material.Glass
 	part.Size = Vector3.new(1, 1, 0)
@@ -216,16 +216,12 @@ local blurSig = { 0, 0, 0, 0, 0, 0, 0, 0 }
 local blurLastCF
 local blurParts, blurOffs, blurCFs, blurN = {}, {}, {}, 0
 
-local blurSig = { 0, 0, 0, 0, 0, 0, 0, 0 }
-local blurLastCF
-local blurParts, blurOffs, blurCFs, blurN = {}, {}, {}, 0
-
 local function blurStep()
 	local cam = workspace.CurrentCamera
 	if not cam then return end
 
 	local main, mscale
-	for _, w in ipairs(NextUI.Windows) do
+	for _, w in ipairs(Zentilfy.Windows) do
 		if w.Visible and w._main and w._main.Parent and w._main.Visible then
 			main, mscale = w._main, w._scale
 			break
@@ -240,7 +236,7 @@ local function blurStep()
 		return
 	end
 
-	local gs = NextUI.Gui and NextUI.Gui.AbsoluteSize
+	local gs = Zentilfy.Gui and Zentilfy.Gui.AbsoluteSize
 	local pos, size = main.AbsolutePosition, main.AbsoluteSize
 	if gs and gs.X > 0 and gs.Y > 0 then
 		local mp, ms = main.Position, main.Size
@@ -251,9 +247,9 @@ local function blurStep()
 		pos = Vector2.new(pos.X * vs.X / gs.X, pos.Y * vs.Y / gs.Y)
 		size = Vector2.new(size.X * vs.X / gs.X, size.Y * vs.Y / gs.Y)
 	end
-	pos = pos + (NextUI.GlassBlurOffset or Vector2.zero)
+	pos = pos + (Zentilfy.GlassBlurOffset or Vector2.zero)
 
-	local ins = NextUI.GlassBlurInset or 6
+	local ins = Zentilfy.GlassBlurInset or 6
 	local x0, y0 = pos.X + ins, pos.Y + ins
 	local x1, y1 = pos.X + size.X - ins, pos.Y + size.Y - ins
 	local bw, bh = x1 - x0, y1 - y0
@@ -267,7 +263,7 @@ local function blurStep()
 	end
 
 	local kk = size.X / math.max(main.Size.X.Offset, 1)
-	local radius = ((NextUI.GlassBlurRadius or BASE_RADIUS) * kk) + ins * 0.5
+	local radius = ((Zentilfy.GlassBlurRadius or BASE_RADIUS) * kk) + ins * 0.5
 	radius = math.clamp(radius, 0, math.min(bw, bh) / 2)
 
 	local vp, fov, camCF = cam.ViewportSize, cam.FieldOfView, cam.CFrame
@@ -336,203 +332,21 @@ local function blurStep()
 	if not ok then
 		for i = 1, blurN do blurParts[i].CFrame = blurCFs[i] end
 	end
-end
-
-local function blurStepOld()
-	local cam = workspace.CurrentCamera
-	if not cam then return end
-
-	local main, mscale
-	for _, w in ipairs(NextUI.Windows) do
-		if w.Visible and w._main and w._main.Parent and w._main.Visible then
-			main, mscale = w._main, w._scale
-			break
-		end
-	end
-	if not main then
-		if blurSig[1] ~= -1 then
-			blurSig[1] = -1
-			blurN = 0
-			hideFrom(1)
-		end
-		return
-	end
-
-	local gs = NextUI.Gui and NextUI.Gui.AbsoluteSize
-	local pos, size = main.AbsolutePosition, main.AbsoluteSize
-	if gs and gs.X > 0 and gs.Y > 0 then
-		local mp, ms = main.Position, main.Size
-		local sc = mscale and mscale.Scale or 1
-		pos = Vector2.new(mp.X.Scale * gs.X + mp.X.Offset, mp.Y.Scale * gs.Y + mp.Y.Offset)
-		size = Vector2.new((ms.X.Scale * gs.X + ms.X.Offset) * sc, (ms.Y.Scale * gs.Y + ms.Y.Offset) * sc)
-		local vs = cam.ViewportSize
-		pos = Vector2.new(pos.X * vs.X / gs.X, pos.Y * vs.Y / gs.Y)
-		size = Vector2.new(size.X * vs.X / gs.X, size.Y * vs.Y / gs.Y)
-	end
-	pos = pos + (NextUI.GlassBlurOffset or Vector2.zero)
-
-	local ins = NextUI.GlassBlurInset or 6
-	local x0, y0 = pos.X + ins, pos.Y + ins
-	local x1, y1 = pos.X + size.X - ins, pos.Y + size.Y - ins
-	local bw, bh = x1 - x0, y1 - y0
-	if bw <= 1 or bh <= 1 then
-		if blurSig[1] ~= -1 then
-			blurSig[1] = -1
-			blurN = 0
-			hideFrom(1)
-		end
-		return
-	end
-
-	local kk = size.X / math.max(main.Size.X.Offset, 1)
-	local radius = ((NextUI.GlassBlurRadius or BASE_RADIUS) * kk) + ins * 0.5
-	radius = math.clamp(radius, 0, math.min(bw, bh) / 2)
-
-	local vp, fov, camCF = cam.ViewportSize, cam.FieldOfView, cam.CFrame
-	local first = blurSlots[1]
-	local sg = blurSig
-	local changed = not (first and first.built) or sg[1] ~= x0 or sg[2] ~= y0 or sg[3] ~= x1 or sg[4] ~= y1
-		or sg[5] ~= radius or sg[6] ~= vp.X or sg[7] ~= vp.Y or sg[8] ~= fov
-
-	if changed then
-		sg[1], sg[2], sg[3], sg[4], sg[5], sg[6], sg[7], sg[8] = x0, y0, x1, y1, radius, vp.X, vp.Y, fov
-		local rects, n = {}, 0
-		local function add(a, b, c, d)
-			n = n + 1
-			rects[n] = { a, b, c, d }
-		end
-		if radius < 2 then
-			add(x0, y0, x1, y1)
-		else
-			add(x0, y0 + radius, x1, y1 - radius)
-			local band = radius / CORNER_STEPS
-			for st = 1, CORNER_STEPS do
-				local top = (st - 1) * band
-				local mid = top + band / 2
-				local dy = radius - mid
-				local cut = radius - math.sqrt(math.max(radius * radius - dy * dy, 0))
-				add(x0 + cut, y0 + top, x1 - cut, y0 + top + band + 1)
-				add(x0 + cut, y1 - top - band - 1, x1 - cut, y1 - top)
-			end
-		end
-		local function at(x, y)
-			local ray = cam:ViewportPointToRay(x, y)
-			return camCF:PointToObjectSpace(ray.Origin + ray.Direction * BLUR_DIST)
-		end
-		blurN = 0
-		for i = 1, n do
-			local r = rects[i]
-			local s = getSlot(i)
-			s.built = true
-			if r[3] - r[1] < 1 or r[4] - r[2] < 1 then
-				s.active = false
-				if s.part.Parent then s.part.Parent = nil end
-			else
-				local tl, tr, br = at(r[1], r[2]), at(r[3], r[2]), at(r[3], r[4])
-				s.off = CFrame.fromMatrix((tl + br) / 2, Vector3.xAxis, Vector3.yAxis)
-				s.mesh.Scale = Vector3.new((tr - tl).Magnitude, (tr - br).Magnitude, 0)
-				s.active = true
-				if s.part.Parent ~= cam then s.part.Parent = cam end
-				blurN = blurN + 1
-				blurParts[blurN] = s.part
-				blurOffs[blurN] = s.off
-			end
-		end
-		for i = #blurParts, blurN + 1, -1 do
-			blurParts[i] = nil
-			blurOffs[i] = nil
-			blurCFs[i] = nil
-		end
-		hideFrom(n + 1)
-	elseif camCF == blurLastCF then
-		return
-	end
-
-	blurLastCF = camCF
-	for i = 1, blurN do blurCFs[i] = camCF * blurOffs[i] end
-	local ok = pcall(workspace.BulkMoveTo, workspace, blurParts, blurCFs, Enum.BulkMoveMode.FireCFrameChanged)
-	if not ok then
-		for i = 1, blurN do blurParts[i].CFrame = blurCFs[i] end
-	end
-end
-
-local function blurStepOld()
-	local cam = workspace.CurrentCamera
-	if not cam then return end
-
-	local main
-	for _, w in ipairs(NextUI.Windows) do
-		if w.Visible and w._main and w._main.Parent and w._main.Visible then main = w._main break end
-	end
-	if not main then
-		hideFrom(1)
-		return
-	end
-
-	local gs = NextUI.Gui and NextUI.Gui.AbsoluteSize
-	local pos, size = main.AbsolutePosition, main.AbsoluteSize
-	if gs and gs.X > 0 and gs.Y > 0 then
-		local mp, ms = main.Position, main.Size
-		local us = main:FindFirstChildOfClass("UIScale")
-		local sc = us and us.Scale or 1
-		pos = Vector2.new(mp.X.Scale * gs.X + mp.X.Offset, mp.Y.Scale * gs.Y + mp.Y.Offset)
-		size = Vector2.new((ms.X.Scale * gs.X + ms.X.Offset) * sc, (ms.Y.Scale * gs.Y + ms.Y.Offset) * sc)
-	end
-	if gs and gs.X > 0 and gs.Y > 0 then
-		local k = Vector2.new(cam.ViewportSize.X / gs.X, cam.ViewportSize.Y / gs.Y)
-		pos = Vector2.new(pos.X * k.X, pos.Y * k.Y)
-		size = Vector2.new(size.X * k.X, size.Y * k.Y)
-	end
-	pos = pos + (NextUI.GlassBlurOffset or Vector2.zero)
-
-	local ins = NextUI.GlassBlurInset or 6
-	local x0, y0 = pos.X + ins, pos.Y + ins
-	local x1, y1 = pos.X + size.X - ins, pos.Y + size.Y - ins
-	local w, h = x1 - x0, y1 - y0
-	if w <= 1 or h <= 1 then
-		hideFrom(1)
-		return
-	end
-
-	local k = size.X / math.max(main.Size.X.Offset, 1)
-	local radius = ((NextUI.GlassBlurRadius or BASE_RADIUS) * k) + ins * 0.5
-	radius = math.clamp(radius, 0, math.min(w, h) / 2)
-
-	local idx = 1
-	if radius < 2 then
-		placeSlot(cam, idx, x0, y0, x1, y1)
-		idx = idx + 1
-	else
-		placeSlot(cam, idx, x0, y0 + radius, x1, y1 - radius)
-		idx = idx + 1
-		local band = radius / CORNER_STEPS
-		for s = 1, CORNER_STEPS do
-			local top = (s - 1) * band
-			local mid = top + band / 2
-			local dy = radius - mid
-			local cut = radius - math.sqrt(math.max(radius * radius - dy * dy, 0))
-			placeSlot(cam, idx, x0 + cut, y0 + top, x1 - cut, y0 + top + band + 1)
-			idx = idx + 1
-			placeSlot(cam, idx, x0 + cut, y1 - top - band - 1, x1 - cut, y1 - top)
-			idx = idx + 1
-		end
-	end
-	hideFrom(idx)
 end
 
 local function startBlur()
 	if blurDOF or blurConn then return end
-	if NextUI.BlurMode == "Screen" then
+	if Zentilfy.BlurMode == "Screen" then
 		local fx = Instance.new("BlurEffect")
-		fx.Name = "NextUI_Blur"
+		fx.Name = "Zentilfy_Blur"
 		fx.Size = 0
 		pcall(function() fx.Parent = Lighting end)
 		blurDOF = fx
-		TS:Create(fx, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = NextUI.BlurSize or 16 }):Play()
+		TS:Create(fx, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = Zentilfy.BlurSize or 16 }):Play()
 		return
 	end
 	local dof = Instance.new("DepthOfFieldEffect")
-	dof.Name = "NextUI_Blur"
+	dof.Name = "Zentilfy_Blur"
 	dof.FarIntensity = 0
 	dof.InFocusRadius = 0.1
 	dof.FocusDistance = 0.05
@@ -545,26 +359,26 @@ end
 
 local function updateBlur()
 	local want = false
-	if glassOn and NextUI.GlassBlur ~= false then
-		for _, w in ipairs(NextUI.Windows) do
+	if glassOn and Zentilfy.GlassBlur ~= false then
+		for _, w in ipairs(Zentilfy.Windows) do
 			if w.Visible and w._main and w._main.Parent then want = true break end
 		end
 	end
 	if want then startBlur() else stopBlur() end
 end
-NextUI.UpdateBlur = updateBlur
+Zentilfy.UpdateBlur = updateBlur
 
-function NextUI:SetBlurSize(v)
+function Zentilfy:SetBlurSize(v)
 	self.BlurSize = math.clamp(tonumber(v) or 16, 0, 56)
 	if blurDOF and blurDOF:IsA("BlurEffect") then blurDOF.Size = self.BlurSize end
 end
 
-function NextUI:SetGlassBlur(v)
+function Zentilfy:SetGlassBlur(v)
 	self.GlassBlur = v and true or false
 	updateBlur()
 end
 
-local ICON_CACHE_FILE = "NextUI/icons.lua"
+local ICON_CACHE_FILE = "Zentilfy/icons.lua"
 
 local function ensureFolder(path)
 	pcall(function()
@@ -601,7 +415,7 @@ do
 
 	local function saveCache(code)
 		if not (writefile and code) then return end
-		ensureFolder("NextUI")
+		ensureFolder("Zentilfy")
 		pcall(writefile, ICON_CACHE_FILE, code)
 	end
 
@@ -612,8 +426,8 @@ do
 			end
 		end)
 		pcall(function()
-			if isfolder and listfiles and delfile and isfolder("NextUI/cache") then
-				for _, f in ipairs(listfiles("NextUI/cache")) do
+			if isfolder and listfiles and delfile and isfolder("Zentilfy/cache") then
+				for _, f in ipairs(listfiles("Zentilfy/cache")) do
 					pcall(delfile, f)
 				end
 			end
@@ -628,10 +442,10 @@ do
 		saveCache(code)
 	end
 end
-NextUI.Icons = IconAssets
+Zentilfy.Icons = IconAssets
 
-local preloaded = genv.NextUIPreloaded or {}
-genv.NextUIPreloaded = preloaded
+local preloaded = genv.ZentilfyPreloaded or {}
+genv.ZentilfyPreloaded = preloaded
 
 local iconsReady = true
 local iconQueue, iconQueued = {}, {}
@@ -672,7 +486,7 @@ local function queueIcon(id)
 	end
 end
 
-local Cache = { dir = "NextUI/cache", pending = 0, counter = 0 }
+local Cache = { dir = "Zentilfy/cache", pending = 0, counter = 0 }
 
 function Cache.wipe()
 	pcall(function()
@@ -708,7 +522,7 @@ local function urlAsset(url)
 	if not getAsset then return nil, "getcustomasset is not supported by your executor" end
 	pcall(function()
 		if makefolder and isfolder then
-			if not isfolder("NextUI") then makefolder("NextUI") end
+			if not isfolder("Zentilfy") then makefolder("Zentilfy") end
 			if not isfolder(Cache.dir) then makefolder(Cache.dir) end
 		end
 	end)
@@ -753,23 +567,23 @@ local function resolveIcon(name)
 		if next(IconAssets) == nil then
 			if not warnedIcons[""] then
 				warnedIcons[""] = true
-				print("[Next Development] ERROR: The icon list could not be loaded, icons will not show.")
+				print("[Zentilfy] ERROR: The icon list could not be loaded, icons will not show.")
 			end
 		elseif not warnedIcons[name] then
 			warnedIcons[name] = true
-			print("[Next Development] ERROR: Unknown icon \"" .. name .. "\"")
+			print("[Zentilfy] ERROR: Unknown icon \"" .. name .. "\"")
 		end
 	end
 	return found
 end
 
-function NextUI:GetIcon(name) return resolveIcon(name) end
+function Zentilfy:GetIcon(name) return resolveIcon(name) end
 
-function NextUI:PreloadAllIcons()
+function Zentilfy:PreloadAllIcons()
 	for _, id in pairs(IconAssets) do queueIcon(id) end
 end
 
-local function fs(n) return math.floor(n * (NextUI.TextScale or 1) + 0.5) end
+local function fs(n) return math.floor(n * (Zentilfy.TextScale or 1) + 0.5) end
 
 local function New(class, props, kids)
 	local o = Instance.new(class)
@@ -781,7 +595,7 @@ local function New(class, props, kids)
 		elseif type(v) == "string" and v:sub(1, 1) == "$" and k:find("Color") then
 			local key = v:sub(2)
 			o[k] = T[key]
-			table.insert(NextUI._binds, { o, k, key })
+			table.insert(Zentilfy._binds, { o, k, key })
 		else
 			o[k] = v
 		end
@@ -792,7 +606,7 @@ local function New(class, props, kids)
 		local key = props.GlassKey or bg:sub(2)
 		if GLASS_KEYS[key] or key == "Popup" or key == "Hide" then
 			local base = o.BackgroundTransparency
-			table.insert(NextUI._glass, { o, base, key })
+			table.insert(Zentilfy._glass, { o, base, key })
 			if T.Glass then o.BackgroundTransparency = glassAlpha(key, base) end
 		end
 	end
@@ -816,7 +630,7 @@ local function GlassLayer(parent, key, patches)
 		p.BackgroundColor3, p.GlassKey, p.BorderSizePixel, p.Parent = "$" .. key, "Solid", 0, group
 		New("Frame", p)
 	end
-	table.insert(NextUI._glassLayers, { group, key })
+	table.insert(Zentilfy._glassLayers, { group, key })
 	return group
 end
 
@@ -910,7 +724,7 @@ local function loadIcon(icon, id)
 	if type(id) == "string" and id:match("^https?://") then
 		local a, why = urlAsset(id)
 		if not a then
-			warn("[NextUI] Image link failed (" .. id .. "): " .. tostring(why))
+			warn("[Zentilfy] Image link failed (" .. id .. "): " .. tostring(why))
 			icon.Image = ""
 			return false
 		end
@@ -977,7 +791,7 @@ end
 
 local function connect(signal, fn)
 	local c = signal:Connect(fn)
-	table.insert(NextUI._conns, c)
+	table.insert(Zentilfy._conns, c)
 	return c
 end
 
@@ -986,7 +800,7 @@ local function isMove(i) return i.UserInputType == Enum.UserInputType.MouseMovem
 
 local function cutText(s, max)
 	s = tostring(s or "")
-	max = max or NextUI.TipLength or 16
+	max = max or Zentilfy.TipLength or 16
 	local len = utf8.len(s)
 	if not len or len <= max then return s, false end
 	return s:sub(1, utf8.offset(s, max + 1) - 1) .. "...", true
@@ -999,7 +813,7 @@ local function attachTip(label, full, noCut, max)
 		label.TextTruncate = Enum.TextTruncate.AtEnd
 	end
 
-	table.insert(NextUI._tips, { label = label, text = text, cut = false })
+	table.insert(Zentilfy._tips, { label = label, text = text, cut = false })
 end
 
 local function inside(o, p)
@@ -1045,10 +859,10 @@ local function setupTooltip(gui)
 	local function update(pos)
 		lastPos = pos
 		local found
-		for i = #NextUI._tips, 1, -1 do
-			local t = NextUI._tips[i]
+		for i = #Zentilfy._tips, 1, -1 do
+			local t = Zentilfy._tips[i]
 			if not t.label.Parent then
-				table.remove(NextUI._tips, i)
+				table.remove(Zentilfy._tips, i)
 			elseif not found and t.text ~= "" and (not t.needVisible or t.label.Visible) and hoverable(t.label, pos) and (t.cut or not t.label.TextFits) then
 				found = t
 			end
@@ -1066,8 +880,8 @@ local function setupTooltip(gui)
 		if i.UserInputType == Enum.UserInputType.MouseMovement then
 			lastPos = Vector2.new(i.Position.X, i.Position.Y)
 			local now = os.clock()
-			if now - (NextUI._tipMove or 0) >= 0.03 then
-				NextUI._tipMove = now
+			if now - (Zentilfy._tipMove or 0) >= 0.03 then
+				Zentilfy._tipMove = now
 				update(lastPos)
 			end
 		end
@@ -1076,8 +890,8 @@ local function setupTooltip(gui)
 	connect(RunService.RenderStepped, function()
 		if tip.Visible then
 			local now = os.clock()
-			if now - (NextUI._tipLast or 0) >= 0.08 then
-				NextUI._tipLast = now
+			if now - (Zentilfy._tipLast or 0) >= 0.08 then
+				Zentilfy._tipLast = now
 				update(lastPos)
 			end
 		end
@@ -1087,7 +901,7 @@ end
 local function safe(fn, ...)
 	if fn then
 		local ok, err = pcall(fn, ...)
-		if not ok then warn("[NextUI] " .. tostring(err)) end
+		if not ok then warn("[Zentilfy] " .. tostring(err)) end
 	end
 end
 
@@ -1113,7 +927,7 @@ local function bindMatch(i, key)
 	return i.UserInputType == key
 end
 
-function NextUI:SetMenuKey(k)
+function Zentilfy:SetMenuKey(k)
 	local keys = { Enum.KeyCode.Insert }
 	if typeof(k) == "EnumItem" and k.EnumType == Enum.KeyCode and k ~= Enum.KeyCode.Insert then
 		table.insert(keys, k)
@@ -1142,7 +956,7 @@ local function isShown(inst, cache)
 	return r
 end
 
-function NextUI:_ApplyGlass()
+function Zentilfy:_ApplyGlass()
 	T.Glass = glassOn and GLASS or nil
 
 	local gl, gw = self._glass, 0
@@ -1177,13 +991,13 @@ function NextUI:_ApplyGlass()
 	if self._glassPaint then pcall(self._glassPaint) end
 end
 
-function NextUI:SetGlass(v)
+function Zentilfy:SetGlass(v)
 	glassOn = v and true or false
 	self:_ApplyGlass()
 	return glassOn
 end
 
-function NextUI:GetGlass() return glassOn end
+function Zentilfy:GetGlass() return glassOn end
 
 local THEME_SWEEP = 0.9
 local THEME_SNAP = 0.14
@@ -1212,7 +1026,7 @@ local function wipeable(inst, prop, wd)
 	return prop == "Color" and inst:IsA("UIStroke")
 end
 
-function NextUI:_CancelWipes()
+function Zentilfy:_CancelWipes()
 	local wipes = self._wipes
 	for grad, w in pairs(wipes) do
 		wipes[grad] = nil
@@ -1223,12 +1037,12 @@ function NextUI:_CancelWipes()
 	end
 end
 
-function NextUI:_RunSweep(gen, list, minX, span)
+function Zentilfy:_RunSweep(gen, list, minX, span)
 	if #list == 0 then return end
 	local t0 = os.clock()
 	local conn
 	conn = RunService.Heartbeat:Connect(function()
-		if NextUI._themeGen ~= gen then
+		if Zentilfy._themeGen ~= gen then
 			conn:Disconnect()
 			return
 		end
@@ -1256,11 +1070,11 @@ function NextUI:_RunSweep(gen, list, minX, span)
 						inst[w.prop] = WHITE
 						grad.Parent = inst
 						w.grad = grad
-						NextUI._wipes[grad] = { inst, w.prop, from }
+						Zentilfy._wipes[grad] = { inst, w.prop, from }
 					end
 					local o = math.clamp((bx - w.x) / w.wd, 0, 1)
 					if o >= 1 or f >= 1 then
-						NextUI._wipes[w.grad] = nil
+						Zentilfy._wipes[w.grad] = nil
 						w.grad:Destroy()
 						inst[w.prop] = w.to
 						w.done = true
@@ -1325,11 +1139,11 @@ local function spawnBand(win)
 	end)
 end
 
-function NextUI:_AddPaint(fn, inst)
+function Zentilfy:_AddPaint(fn, inst)
 	table.insert(self._paints, { fn, inst })
 end
 
-function NextUI:SetTheme(name, instant)
+function Zentilfy:SetTheme(name, instant)
 	local th = type(name) == "string" and Themes[name]
 	if not th then return false end
 	self.ThemeName = name
@@ -1449,7 +1263,7 @@ function NextUI:SetTheme(name, instant)
 		for _, step in ipairs(order) do
 			local bk = buckets[step]
 			local function run()
-				if NextUI._themeGen ~= gen then return end
+				if Zentilfy._themeGen ~= gen then return end
 				for _, j in ipairs(bk.jobs) do
 					if j[1].Parent then
 						TS:Create(j[1], snap, { [j[2]] = j[3] }):Play()
@@ -1476,18 +1290,18 @@ end
 
 do
 	local KEYS = { "Window", "Side", "Panel", "Card", "Element", "Hover", "Accent", "Text", "Sub", "Off" }
-	NextUI.CustomOrder = {}
+	Zentilfy.CustomOrder = {}
 
-	function NextUI:AddTheme(name, def)
+	function Zentilfy:AddTheme(name, def)
 		if type(name) ~= "string" or name == "" or type(def) ~= "table" then return false end
 		local order = self.CustomOrder
 		local known = table.find(order, name) ~= nil
 		if Themes[name] and not known then
-			warn("[NextUI] \"" .. name .. "\" is a built-in theme, pick another name.")
+			warn("[Zentilfy] \"" .. name .. "\" is a built-in theme, pick another name.")
 			return false
 		end
 		if not known and #order >= 7 then
-			warn("[NextUI] You can add a maximum of 7 custom themes. \"" .. name .. "\" was skipped.")
+			warn("[Zentilfy] You can add a maximum of 7 custom themes. \"" .. name .. "\" was skipped.")
 			return false
 		end
 		local th = {}
@@ -1509,7 +1323,7 @@ do
 		return true
 	end
 
-	function NextUI:AddThemes(map)
+	function Zentilfy:AddThemes(map)
 		if type(map) ~= "table" then return end
 		local names = {}
 		for n in pairs(map) do names[#names + 1] = tostring(n) end
@@ -1517,7 +1331,7 @@ do
 		for _, n in ipairs(names) do self:AddTheme(n, map[n]) end
 	end
 
-	function NextUI:_CustomPanel(ov, closeFn, items)
+	function Zentilfy:_CustomPanel(ov, closeFn, items)
 		local order = self.CustomOrder
 		if #order == 0 then return end
 		local panel = New("Frame", {
@@ -1531,7 +1345,7 @@ do
 		for i, name in ipairs(order) do
 			local th = Themes[name]
 			if th then
-				local active = NextUI.ThemeName == name
+				local active = Zentilfy.ThemeName == name
 				local item = New("TextButton", {
 					Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = "$Hover", BackgroundTransparency = active and 0.35 or 1,
 					AutoButtonColor = false, Text = "", ZIndex = 32, LayoutOrder = i, Parent = panel,
@@ -1553,10 +1367,10 @@ do
 					ImageTransparency = active and 0 or 1,
 				})
 				if items then items[name] = { btn = item, check = check } end
-				item.MouseEnter:Connect(function() if NextUI.ThemeName ~= name then Tween(item, { BackgroundTransparency = 0.6 }) end end)
-				item.MouseLeave:Connect(function() if NextUI.ThemeName ~= name then Tween(item, { BackgroundTransparency = 1 }) end end)
+				item.MouseEnter:Connect(function() if Zentilfy.ThemeName ~= name then Tween(item, { BackgroundTransparency = 0.6 }) end end)
+				item.MouseLeave:Connect(function() if Zentilfy.ThemeName ~= name then Tween(item, { BackgroundTransparency = 1 }) end end)
 				item.MouseButton1Click:Connect(function()
-					NextUI:SetTheme(name)
+					Zentilfy:SetTheme(name)
 					if closeFn then closeFn() end
 				end)
 			end
@@ -1574,7 +1388,7 @@ local function loadNotify()
 	return Notify
 end
 
-function NextUI:Notify(o)
+function Zentilfy:Notify(o)
 	local n = loadNotify()
 	if not n then return end
 	if type(o) == "table" then
@@ -1590,7 +1404,7 @@ function NextUI:Notify(o)
 end
 
 for _, name in ipairs({ "Info", "Success", "Warning", "Error" }) do
-	NextUI[name] = function(self, title, content, duration)
+	Zentilfy[name] = function(self, title, content, duration)
 		local n = loadNotify()
 		if n then return n[name](n, TC(title), content, duration) end
 	end
@@ -1609,21 +1423,21 @@ local function uiScaleOf(o)
 end
 
 local function ensureScrollHook()
-	if NextUI._scrollHooked then return end
-	NextUI._scrollHooked = true
+	if Zentilfy._scrollHooked then return end
+	Zentilfy._scrollHooked = true
 	connect(UIS.InputChanged, function(i)
 		if not isMove(i) then return end
-		local d = NextUI._scrollDrag
+		local d = Zentilfy._scrollDrag
 		if d then
 			d.dragTo(i.Position.Y)
 			return
 		end
 		if i.UserInputType ~= Enum.UserInputType.MouseMovement then return end
 		local pos = Vector2.new(i.Position.X, i.Position.Y)
-		for idx = #NextUI._scrollers, 1, -1 do
-			local s = NextUI._scrollers[idx]
+		for idx = #Zentilfy._scrollers, 1, -1 do
+			local s = Zentilfy._scrollers[idx]
 			if not s.holder.Parent then
-				table.remove(NextUI._scrollers, idx)
+				table.remove(Zentilfy._scrollers, idx)
 			else
 				local over = s.thumb.Visible and hoverable(s.sf, pos, s.ignoreCovered) or false
 				if over ~= s.hover then
@@ -1634,9 +1448,9 @@ local function ensureScrollHook()
 		end
 	end)
 	connect(UIS.InputEnded, function(i)
-		local d = NextUI._scrollDrag
+		local d = Zentilfy._scrollDrag
 		if d and isPress(i) then
-			NextUI._scrollDrag = nil
+			Zentilfy._scrollDrag = nil
 			d.drag = false
 			d.refresh()
 		end
@@ -1696,7 +1510,7 @@ local function Scroller(sf, ignoreCovered)
 	thumb.InputBegan:Connect(function(i)
 		if isPress(i) then
 			s.drag, s.startY, s.startPos = true, i.Position.Y, sf.CanvasPosition.Y
-			NextUI._scrollDrag = s
+			Zentilfy._scrollDrag = s
 			s.refresh()
 		end
 	end)
@@ -1716,7 +1530,7 @@ local function Scroller(sf, ignoreCovered)
 		sf:GetPropertyChangedSignal(prop):Connect(function() holder[prop] = sf[prop] end)
 	end
 
-	table.insert(NextUI._scrollers, s)
+	table.insert(Zentilfy._scrollers, s)
 	ensureScrollHook()
 	task.defer(s.refresh)
 	return s
@@ -1740,7 +1554,7 @@ local function Spinner(parent, size, props)
 		ring.Visible = on and true or false
 		if on and not conn then
 			conn = RunService.RenderStepped:Connect(function(dt) grad.Rotation = (grad.Rotation + 420 * dt) % 360 end)
-			table.insert(NextUI._conns, conn)
+			table.insert(Zentilfy._conns, conn)
 		elseif not on and conn then
 			conn:Disconnect()
 			conn = nil
@@ -1791,14 +1605,14 @@ local function lockable(host, o, obj, dropKey, onChange)
 	}, { Corner(5) })
 
 	local reason = { label = shield, text = tostring(o.LockedReason or ""), cut = true, needVisible = true }
-	table.insert(NextUI._tips, reason)
+	table.insert(Zentilfy._tips, reason)
 	function obj:SetLockedReason(text) reason.text = text ~= nil and tostring(text) or "" end
 
 	function obj:SetLocked(v, why)
 		if why ~= nil then reason.text = tostring(why) end
 		locked = v and true or false
 		if locked then
-			local d = NextUI._drops[dropKey or host]
+			local d = Zentilfy._drops[dropKey or host]
 			if d then pcall(d, false) end
 			shield.Visible = true
 			Tween(shield, { BackgroundTransparency = 0.45 }, 0.15)
@@ -1812,8 +1626,8 @@ local function lockable(host, o, obj, dropKey, onChange)
 	if o.Locked == true then obj:SetLocked(true) end
 end
 
-function NextUI._toggleDrop(frame)
-	for f, fn in pairs(NextUI._drops) do
+function Zentilfy._toggleDrop(frame)
+	for f, fn in pairs(Zentilfy._drops) do
 		if f == frame then fn() else fn(false) end
 	end
 end
@@ -1825,7 +1639,7 @@ local function makeDrop(f, h, bodyH)
 		Tween(f, { Size = UDim2.new(1, 0, 0, open and (h + bodyH()) or h) }, 0.18)
 		return open
 	end
-	NextUI._drops[f] = set
+	Zentilfy._drops[f] = set
 	return set
 end
 
@@ -1871,7 +1685,7 @@ local function Elements(self, getParent)
 	local function index(title, desc, frame)
 		local ctx = self._ctx
 		if ctx and title and title ~= "" then
-			table.insert(NextUI._index, { title = TC(title), desc = desc, frame = frame, ctx = ctx })
+			table.insert(Zentilfy._index, { title = TC(title), desc = desc, frame = frame, ctx = ctx })
 		end
 	end
 
@@ -1902,8 +1716,8 @@ local function Elements(self, getParent)
 
 	local function register(flag, obj, value)
 		if flag then
-			NextUI.Flags[flag] = value
-			NextUI.Options[flag] = obj
+			Zentilfy.Flags[flag] = value
+			Zentilfy.Options[flag] = obj
 		end
 	end
 
@@ -1918,14 +1732,13 @@ local function Elements(self, getParent)
 		menu._inline = true
 		Elements(menu, function() return holder end)
 		api.Menu, api.Holder = menu, holder
-
 		local conns, catcher = {}, nil
 		local function close()
 			if not api.open then return end
 			api.open = false
 			for _, c in ipairs(conns) do c:Disconnect() end
 			conns = {}
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			if catcher then catcher:Destroy() catcher = nil end
 			Tween(pscale, { Scale = 0.96 }, 0.1)
 			task.delay(0.1, function()
@@ -1944,7 +1757,7 @@ local function Elements(self, getParent)
 			while root.Parent and not root.Parent:IsA("ScreenGui") do root = root.Parent end
 			local sc = root:FindFirstChildOfClass("UIScale")
 			if not (root.Parent and sc) then return end
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			api.open = true
 			holder.Parent = root
 			pscale.Scale = 0.96
@@ -1999,7 +1812,7 @@ local function Elements(self, getParent)
 				for _, e in ipairs(o.Options) do
 					local kind = e.Type or "Toggle"
 					local fn = pop.Menu["Add" .. kind]
-					if fn then fn(pop.Menu, e) else warn("[NextUI] Unknown options element type \"" .. tostring(kind) .. "\"") end
+					if fn then fn(pop.Menu, e) else warn("[Zentilfy] Unknown options element type \"" .. tostring(kind) .. "\"") end
 				end
 			end
 
@@ -2022,7 +1835,7 @@ local function Elements(self, getParent)
 			b.MouseLeave:Connect(function() hover = false paint() end)
 			pop.onToggle = function(v) isOpen = v hover = false paint() end
 			b.MouseButton1Click:Connect(function() pop.toggle(b) end)
-			NextUI:_AddPaint(paint, f)
+			Zentilfy:_AddPaint(paint, f)
 			obj.Menu = pop.Menu
 		end
 
@@ -2093,7 +1906,7 @@ local function Elements(self, getParent)
 			Position = UDim2.fromOffset(12, d and 10 or 0), Size = UDim2.new(1, -(40 + (bw and (bw + 6) or 0)), 0, d and 18 or h),
 			TextTruncate = Enum.TextTruncate.AtEnd,
 		})
-		attachTip(btnLabel, TC(o.Title or o.Name or ""), false, NextUI.ButtonTipLength)
+		attachTip(btnLabel, TC(o.Title or o.Name or ""), false, Zentilfy.ButtonTipLength)
 		attachBadge(btnLabel, badge, 12, d and 19 or h / 2)
 		index(o.Title or o.Name, o.Description, f)
 		if d then
@@ -2126,7 +1939,7 @@ local function Elements(self, getParent)
 			local done = false
 			task.spawn(function()
 				local ok, err = pcall(o.Callback)
-				if not ok then warn("[NextUI] " .. tostring(err)) end
+				if not ok then warn("[Zentilfy] " .. tostring(err)) end
 				done = true
 				if auto then
 					auto = false
@@ -2209,7 +2022,7 @@ local function Elements(self, getParent)
 		function obj:Set(v, silent)
 			state = v and true or false
 			paint()
-			if o.Flag then NextUI.Flags[o.Flag] = state end
+			if o.Flag then Zentilfy.Flags[o.Flag] = state end
 			if not silent then safe(o.Callback, state) end
 		end
 		function obj:Get() return state end
@@ -2230,13 +2043,13 @@ local function Elements(self, getParent)
 			end
 			local function setKey(k)
 				key, listening = k, false
-				NextUI._listening = false
+				Zentilfy._listening = false
 				paintKey()
-				if o.Flag then NextUI.Flags[o.Flag .. "_key"] = k end
+				if o.Flag then Zentilfy.Flags[o.Flag .. "_key"] = k end
 			end
 			function obj:SetKey(k) setKey(k) end
 			function obj:GetKey() return key end
-			btn.MouseButton1Click:Connect(function() listening = not listening NextUI._listening = listening paintKey() end)
+			btn.MouseButton1Click:Connect(function() listening = not listening Zentilfy._listening = listening paintKey() end)
 			connect(UIS.InputBegan, function(i, gp)
 				if listening then
 					local t = i.UserInputType
@@ -2253,16 +2066,16 @@ local function Elements(self, getParent)
 			connect(UIS.InputEnded, function(i)
 				if mode == "Hold" and state and bindMatch(i, key) then obj:Set(false) end
 			end)
-			NextUI._keybinds = NextUI._keybinds or {}
-			table.insert(NextUI._keybinds, { name = TC(o.Title or o.Name or ""), frame = f, key = function() return key end, mode = function() return mode end, state = function() return state end })
-			NextUI:_AddPaint(paintKey, f)
+			Zentilfy._keybinds = Zentilfy._keybinds or {}
+			table.insert(Zentilfy._keybinds, { name = TC(o.Title or o.Name or ""), frame = f, key = function() return key end, mode = function() return mode end, state = function() return state end })
+			Zentilfy:_AddPaint(paintKey, f)
 			if o.Flag then
 				register(o.Flag .. "_key", { Set = function(_, k) setKey(k) end, Get = function() return key end }, key)
 			end
 			paintKey()
 		end
 
-		NextUI:_AddPaint(paint, f)
+		Zentilfy:_AddPaint(paint, f)
 		register(o.Flag, obj, false)
 		obj:Set(o.Default or false, true)
 		if o.Color ~= nil or o.Options ~= nil then inlineExtras(f, o, obj, boxW) end
@@ -2294,7 +2107,7 @@ local function Elements(self, getParent)
 			local a = (max == min) and 0 or (v - min) / (max - min)
 			Tween(fill, { Size = UDim2.fromScale(a, 1) }, 0.06)
 			val.Text = tostring(v) .. (o.Suffix or "")
-			if o.Flag then NextUI.Flags[o.Flag] = v end
+			if o.Flag then Zentilfy.Flags[o.Flag] = v end
 			if not silent then safe(o.Callback, v) end
 		end
 		function obj:Get() return value end
@@ -2311,7 +2124,7 @@ local function Elements(self, getParent)
 		function obj:SetToggle(v, silent)
 			toggled = v and true or false
 			paintToggle()
-			if tflag then NextUI.Flags[tflag] = toggled end
+			if tflag then Zentilfy.Flags[tflag] = toggled end
 			if not silent then safe(o.ToggleCallback, toggled) end
 		end
 		function obj:GetToggle() return toggled end
@@ -2321,7 +2134,7 @@ local function Elements(self, getParent)
 				AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -2, 0, 20), Size = UDim2.fromOffset(42, 28),
 				BackgroundTransparency = 1, Text = "", Parent = f,
 			}).MouseButton1Click:Connect(function() obj:SetToggle(not toggled) end)
-			NextUI:_AddPaint(paintToggle, f)
+			Zentilfy:_AddPaint(paintToggle, f)
 			if tflag then
 				register(tflag, { Set = function(_, v, silent) obj:SetToggle(v, silent) end, Get = function() return toggled end }, toggled)
 			end
@@ -2395,7 +2208,7 @@ local function Elements(self, getParent)
 			v = math.floor(v * 10000 + 0.5) / 10000
 			value = v
 			box.Text = tostring(v) .. (o.Suffix or "")
-			if o.Flag then NextUI.Flags[o.Flag] = v end
+			if o.Flag then Zentilfy.Flags[o.Flag] = v end
 			if not silent then safe(o.Callback, v) end
 		end
 		function obj:Get() return value end
@@ -2428,7 +2241,6 @@ local function Elements(self, getParent)
 		lockable(f, o, obj, nil, function(l) box.TextEditable = not l end)
 		return obj
 	end
-
 	function self:AddDropdown(o)
 		local values, multi = o.Values or {}, o.Multi == true
 		local h = hgt(o)
@@ -2442,7 +2254,7 @@ local function Elements(self, getParent)
 		})
 		local arrow = Icon(box, "chevron-down", 12, "Sub", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0) })
 
-		local win = (self._ctx and self._ctx.win) or NextUI.Windows[#NextUI.Windows]
+		local win = (self._ctx and self._ctx.win) or Zentilfy.Windows[#Zentilfy.Windows]
 		local obj, sel, cur, items = {}, {}, nil, {}
 		local popup, open = nil, false
 		local ROW, MAXV = 28, 6
@@ -2475,7 +2287,7 @@ local function Elements(self, getParent)
 			end
 		end
 		local function fire(silent)
-			if o.Flag then NextUI.Flags[o.Flag] = result() end
+			if o.Flag then Zentilfy.Flags[o.Flag] = result() end
 			if not silent then safe(o.Callback, result()) end
 		end
 
@@ -2645,7 +2457,7 @@ local function Elements(self, getParent)
 			if want then openPop() else close() end
 			return open
 		end
-		NextUI._drops[f] = toggle
+		Zentilfy._drops[f] = toggle
 
 		function obj:Set(v, silent)
 			sel, cur = {}, nil
@@ -2666,9 +2478,9 @@ local function Elements(self, getParent)
 		end
 
 		New("TextButton", { Size = UDim2.new(1, 0, 0, h), BackgroundTransparency = 1, Text = "", Parent = f }).MouseButton1Click:Connect(function()
-			NextUI._toggleDrop(f)
+			Zentilfy._toggleDrop(f)
 		end)
-		NextUI:_AddPaint(paint, f)
+		Zentilfy:_AddPaint(paint, f)
 		paint()
 		register(o.Flag, obj, multi and {} or nil)
 		if o.Default ~= nil then obj:Set(o.Default, true) end
@@ -2693,11 +2505,11 @@ local function Elements(self, getParent)
 		box.FocusLost:Connect(function(enter)
 			Tween(st, { Color = T.Border, Transparency = 0.3 })
 			if o.Numeric then box.Text = tostring(tonumber(box.Text) or "") end
-			if o.Flag then NextUI.Flags[o.Flag] = box.Text end
+			if o.Flag then Zentilfy.Flags[o.Flag] = box.Text end
 			if o.Finished == false or enter then safe(o.Callback, box.Text, enter) end
 		end)
 		local obj = {}
-		function obj:Set(s) box.Text = s if o.Flag then NextUI.Flags[o.Flag] = s end end
+		function obj:Set(s) box.Text = s if o.Flag then Zentilfy.Flags[o.Flag] = s end end
 		function obj:Get() return box.Text end
 		register(o.Flag, obj, box.Text)
 		lockable(f, o, obj, nil, function(l) box.TextEditable = not l end)
@@ -2721,15 +2533,15 @@ local function Elements(self, getParent)
 		end
 
 		function obj:Set(k)
-			key = k listening = false NextUI._listening = false paint()
-			if o.Flag then NextUI.Flags[o.Flag] = k end
-			if o.MenuKey then NextUI:SetMenuKey(k) end
+			key = k listening = false Zentilfy._listening = false paint()
+			if o.Flag then Zentilfy.Flags[o.Flag] = k end
+			if o.MenuKey then Zentilfy:SetMenuKey(k) end
 		end
 		function obj:Get() return key end
 		function obj:GetState() return state end
 		btn.MouseButton1Click:Connect(function()
 			listening = not listening
-			NextUI._listening = listening
+			Zentilfy._listening = listening
 			paint()
 		end)
 		connect(UIS.InputBegan, function(i, gp)
@@ -2758,14 +2570,14 @@ local function Elements(self, getParent)
 		connect(UIS.InputEnded, function(i)
 			if mode == "Hold" and state and bindMatch(i, key) then state = false safe(o.Callback, false) end
 		end)
-		NextUI:_AddPaint(paint, f)
+		Zentilfy:_AddPaint(paint, f)
 		if not o.MenuKey then
-			NextUI._keybinds = NextUI._keybinds or {}
-			table.insert(NextUI._keybinds, { name = TC(o.Title or o.Name or ""), frame = f, key = function() return key end, mode = function() return mode end, state = function() return state end })
+			Zentilfy._keybinds = Zentilfy._keybinds or {}
+			table.insert(Zentilfy._keybinds, { name = TC(o.Title or o.Name or ""), frame = f, key = function() return key end, mode = function() return mode end, state = function() return state end })
 		end
 		register(o.Flag, obj, key)
 		paint()
-		if o.MenuKey then NextUI:SetMenuKey(key) end
+		if o.MenuKey then Zentilfy:SetMenuKey(key) end
 		lockable(f, o, obj)
 		return obj
 	end
@@ -2832,7 +2644,7 @@ local function Elements(self, getParent)
 			BackgroundTransparency = 1, Text = "", Parent = f,
 		})
 
-		NextUI.SavedColors = NextUI.SavedColors or {}
+		Zentilfy.SavedColors = Zentilfy.SavedColors or {}
 		local savedRow = New("Frame", {
 			Position = UDim2.fromOffset(2, h + 168), Size = UDim2.new(1, -8, 0, 24), BackgroundTransparency = 1, Parent = f,
 		}, {
@@ -2853,23 +2665,23 @@ local function Elements(self, getParent)
 		local function refreshSaved()
 			for _, c in ipairs(saved) do c:Destroy() end
 			saved = {}
-			for i, c in ipairs(NextUI.SavedColors) do
+			for i, c in ipairs(Zentilfy.SavedColors) do
 				local b = New("TextButton", {
 					Size = UDim2.fromOffset(20, 20), BackgroundColor3 = c, Text = "", AutoButtonColor = false,
 					LayoutOrder = i, Parent = savedRow,
 				}, { Corner(5), Stroke("Border", 0.3) })
 				b.MouseButton1Click:Connect(function() hh, ss, vv = c:ToHSV() apply() end)
 				b.MouseButton2Click:Connect(function()
-					local at = table.find(NextUI.SavedColors, c)
-					if at then table.remove(NextUI.SavedColors, at) end
+					local at = table.find(Zentilfy.SavedColors, c)
+					if at then table.remove(Zentilfy.SavedColors, at) end
 					refreshSaved()
 				end)
 				table.insert(saved, b)
 			end
 		end
 		addBtn.MouseButton1Click:Connect(function()
-			table.insert(NextUI.SavedColors, 1, color)
-			while #NextUI.SavedColors > 8 do table.remove(NextUI.SavedColors) end
+			table.insert(Zentilfy.SavedColors, 1, color)
+			while #Zentilfy.SavedColors > 8 do table.remove(Zentilfy.SavedColors) end
 			refreshSaved()
 		end)
 
@@ -2887,8 +2699,8 @@ local function Elements(self, getParent)
 				if hexBox.Text ~= hx then hexBox.Text = hx end
 			end
 			if o.Flag then
-				NextUI.Flags[o.Flag] = color
-				NextUI.Flags[o.Flag .. "_alpha"] = aa
+				Zentilfy.Flags[o.Flag] = color
+				Zentilfy.Flags[o.Flag .. "_alpha"] = aa
 			end
 			if not silent then safe(o.Callback, color, aa) end
 		end
@@ -2896,7 +2708,7 @@ local function Elements(self, getParent)
 		local function setRainbow(v, silent)
 			rainbow = v and true or false
 			paintRb(rainbow)
-			if o.Flag then NextUI.Flags[o.Flag .. "_rainbow"] = rainbow end
+			if o.Flag then Zentilfy.Flags[o.Flag .. "_rainbow"] = rainbow end
 			if rbConn then rbConn:Disconnect() rbConn = nil end
 			if rainbow then
 				rbConn = connect(RunService.RenderStepped, function()
@@ -2916,7 +2728,7 @@ local function Elements(self, getParent)
 			if obj:IsLocked() then return end
 			setRainbow(not rainbow)
 		end)
-		NextUI:_AddPaint(function() paintRb(rainbow) end, f)
+		Zentilfy:_AddPaint(function() paintRb(rainbow) end, f)
 
 		hexBox.FocusLost:Connect(function()
 			local s = hexBox.Text:gsub("[^%x]", "")
@@ -2961,7 +2773,7 @@ local function Elements(self, getParent)
 				if c ~= inner and c:IsA("GuiObject") and c.Position.Y.Offset >= h then c.Parent = inner end
 			end
 
-			local win = (self._ctx and self._ctx.win) or NextUI.Windows[#NextUI.Windows]
+			local win = (self._ctx and self._ctx.win) or Zentilfy.Windows[#Zentilfy.Windows]
 			local holder, pscale, catcher
 			local open = false
 
@@ -3022,7 +2834,7 @@ local function Elements(self, getParent)
 				Tween(pscale, { Scale = 1 }, 0.14)
 			end
 
-			NextUI._drops[f] = function(force)
+			Zentilfy._drops[f] = function(force)
 				local want
 				if force == nil then want = not open else want = force end
 				if want == open then return open end
@@ -3031,13 +2843,13 @@ local function Elements(self, getParent)
 			end
 
 			New("TextButton", { Size = UDim2.new(1, 0, 0, h), BackgroundTransparency = 1, Text = "", Parent = f }).MouseButton1Click:Connect(function()
-				NextUI._toggleDrop(f)
+				Zentilfy._toggleDrop(f)
 			end)
 		else
 			makeDrop(f, h, function() return 228 end)
 			New("TextButton", { Size = UDim2.new(1, 0, 0, h), BackgroundTransparency = 1, Text = "", Parent = f }).MouseButton1Click:Connect(function()
 				refreshSaved()
-				NextUI._toggleDrop(f)
+				Zentilfy._toggleDrop(f)
 			end)
 		end
 
@@ -3048,7 +2860,7 @@ local function Elements(self, getParent)
 		function obj:SetRainbow(v, silent) setRainbow(v, silent) end
 		function obj:GetRainbow() return rainbow end
 		function obj:Expand(v)
-			local d = NextUI._drops[f]
+			local d = Zentilfy._drops[f]
 			if not d then return end
 			if v == false then
 				d(false)
@@ -3103,7 +2915,7 @@ local function Elements(self, getParent)
 			cur.Position = UDim2.fromScale(ss, 1 - vv)
 			hcur.Position = UDim2.new(0.5, 0, hh, 0)
 			preview.BackgroundColor3 = color
-			if o.Flag then NextUI.Flags[o.Flag] = color end
+			if o.Flag then Zentilfy.Flags[o.Flag] = color end
 			if not silent then safe(o.Callback, color) end
 		end
 		local function drag(pos)
@@ -3122,7 +2934,7 @@ local function Elements(self, getParent)
 
 		makeDrop(f, h, function() return 112 end)
 		New("TextButton", { Size = UDim2.new(1, 0, 0, h), BackgroundTransparency = 1, Text = "", Parent = f }).MouseButton1Click:Connect(function()
-			NextUI._toggleDrop(f)
+			Zentilfy._toggleDrop(f)
 		end)
 		function obj:Set(c, silent) hh, ss, vv = c:ToHSV() apply(silent) end
 		function obj:Get() return color end
@@ -3172,7 +2984,7 @@ local function Elements(self, getParent)
 			if a > b then a, b = b, a end
 			lo, hi = a, b
 			paint()
-			if o.Flag then NextUI.Flags[o.Flag] = { lo, hi } end
+			if o.Flag then Zentilfy.Flags[o.Flag] = { lo, hi } end
 			if not silent then safe(o.Callback, lo, hi) end
 		end
 		function obj:Set(v, silent)
@@ -3280,7 +3092,7 @@ local function Elements(self, getParent)
 			end
 			return open
 		end
-		NextUI._drops[f] = toggle
+		Zentilfy._drops[f] = toggle
 
 		local function count()
 			local n = 0
@@ -3334,7 +3146,7 @@ local function Elements(self, getParent)
 		end
 		fire = function(silent)
 			local r = result()
-			if o.Flag then NextUI.Flags[o.Flag] = r end
+			if o.Flag then Zentilfy.Flags[o.Flag] = r end
 			if not silent then safe(o.Callback, r) end
 		end
 		local function build()
@@ -3378,8 +3190,8 @@ local function Elements(self, getParent)
 			fire(true)
 		end
 
-		boxBtn.MouseButton1Click:Connect(function() NextUI._toggleDrop(f) end)
-		NextUI:_AddPaint(paintAll, f)
+		boxBtn.MouseButton1Click:Connect(function() Zentilfy._toggleDrop(f) end)
+		Zentilfy:_AddPaint(paintAll, f)
 		register(o.Flag, obj, {})
 		build()
 		if o.Default ~= nil then obj:Set(o.Default, true) else paintAll() end
@@ -3412,7 +3224,7 @@ local function Elements(self, getParent)
 			else
 				val.Text = tostring(math.floor(a * 100 + 0.5)) .. "%"
 			end
-			if o.Flag then NextUI.Flags[o.Flag] = value end
+			if o.Flag then Zentilfy.Flags[o.Flag] = value end
 			if not silent then safe(o.Callback, value) end
 		end
 		function obj:Get() return value end
@@ -3478,7 +3290,7 @@ local function Elements(self, getParent)
 				if loadIcon(img, v) then
 					Tween(img, { ImageTransparency = 0 }, 0.25)
 				else
-					warn("[NextUI] Image could not be loaded: " .. tostring(v))
+					warn("[Zentilfy] Image could not be loaded: " .. tostring(v))
 				end
 			end)
 		end
@@ -3513,7 +3325,7 @@ local function Elements(self, getParent)
 		local current
 		local function choose(t, instant)
 			if not t then return end
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			current = t
 			for _, x in ipairs(tabs._list) do
 				x.page.Visible = x == t
@@ -3529,7 +3341,7 @@ local function Elements(self, getParent)
 			slider.Size = UDim2.new(1 / n, 0, 1, 0)
 			if current then slider.Position = UDim2.new((current.index - 1) / n, 0, 0, 0) end
 		end
-		NextUI:_AddPaint(function()
+		Zentilfy:_AddPaint(function()
 			for _, t in ipairs(tabs._list) do t.label.TextColor3 = t == current and T.Accent or T.Sub end
 		end, bar)
 
@@ -3584,28 +3396,28 @@ local function Elements(self, getParent)
 		o = o or {}
 		local list = self:AddDropdown({
 			Title = o.Title or "Config", Description = o.Description or "Saved configs in your workspace",
-			Flag = o.Flag or "_config_select", Values = NextUI:ListConfigs(),
+			Flag = o.Flag or "_config_select", Values = Zentilfy:ListConfigs(),
 		})
-		table.insert(NextUI._configLists, list)
+		table.insert(Zentilfy._configLists, list)
 		local nameBox = self:AddTextbox({
 			Title = "New config name", Description = "Existing names get (1), (2) and so on",
 			Flag = (o.Flag and (o.Flag .. "_name")) or "_config_name", Placeholder = "my config",
 		})
 		local function selected()
 			local name = list:Get()
-			if not name then NextUI:Warning("No config", "Select a config first.") end
+			if not name then Zentilfy:Warning("No config", "Select a config first.") end
 			return name
 		end
 
 		self:AddButton({
 			Title = "Save config", Description = "Creates a new config from the name above",
 			Callback = function()
-				local name = NextUI:CreateConfig(nameBox:Get())
+				local name = Zentilfy:CreateConfig(nameBox:Get())
 				if name then
 					nameBox:Set("")
-					NextUI:Success("Config saved", name)
+					Zentilfy:Success("Config saved", name)
 				else
-					NextUI:Error("Could not save", "Your executor has no file access.")
+					Zentilfy:Error("Could not save", "Your executor has no file access.")
 				end
 			end,
 		})
@@ -3614,7 +3426,7 @@ local function Elements(self, getParent)
 			Callback = function()
 				local name = selected()
 				if not name then return end
-				if NextUI:UpdateConfig(name) then NextUI:Success("Config updated", name) else NextUI:Error("Could not update", "Your executor has no file access.") end
+				if Zentilfy:UpdateConfig(name) then Zentilfy:Success("Config updated", name) else Zentilfy:Error("Could not update", "Your executor has no file access.") end
 			end,
 		})
 		self:AddButton({
@@ -3622,11 +3434,11 @@ local function Elements(self, getParent)
 			Callback = function()
 				local name = selected()
 				if not name then return end
-				if NextUI:LoadConfig(name) then
-					NextUI:Success("Config loaded", name)
+				if Zentilfy:LoadConfig(name) then
+					Zentilfy:Success("Config loaded", name)
 				else
-					NextUI:Warning("Not found", "That config no longer exists.")
-					NextUI:RefreshConfigs()
+					Zentilfy:Warning("Not found", "That config no longer exists.")
+					Zentilfy:RefreshConfigs()
 				end
 			end,
 		})
@@ -3635,13 +3447,13 @@ local function Elements(self, getParent)
 			Callback = function()
 				local name = selected()
 				if not name then return end
-				local win = NextUI.Windows[#NextUI.Windows]
+				local win = Zentilfy.Windows[#Zentilfy.Windows]
 				win:Dialog({
 					Title = "Delete config?",
 					Content = '"' .. name .. '" will be removed from your workspace.',
 					Buttons = {
 						{ Title = "Delete", Primary = true, Callback = function()
-							if NextUI:DeleteConfig(name) then NextUI:Info("Deleted", name) end
+							if Zentilfy:DeleteConfig(name) then Zentilfy:Info("Deleted", name) end
 						end },
 						{ Title = "Cancel" },
 					},
@@ -3651,7 +3463,6 @@ local function Elements(self, getParent)
 		return list
 	end
 end
-
 local IntroFallbackIcons = { "lucide-sparkles", "lucide-zap", "lucide-star", "sparkles", "zap", "star" }
 
 local function playIntro(gui)
@@ -3675,7 +3486,7 @@ local function playIntro(gui)
 
 		local hasIcon = loadIcon(icon, INTRO_ICON)
 		if not hasIcon then
-			warn("[NextUI] Intro icon could not be loaded: " .. tostring(INTRO_ICON))
+			warn("[Zentilfy] Intro icon could not be loaded: " .. tostring(INTRO_ICON))
 			for _, key in ipairs(IntroFallbackIcons) do
 				local id = IconAssets[key]
 				if type(id) == "string" then
@@ -3751,7 +3562,7 @@ local function playIntro(gui)
 	if left then left:Destroy() end
 end
 
-function NextUI:_Prune()
+function Zentilfy:_Prune()
 	local function keep(list, get)
 		local w = 0
 		for i = 1, #list do
@@ -3781,7 +3592,7 @@ function NextUI:_Prune()
 	for i = #ps, pw + 1, -1 do ps[i] = nil end
 end
 
-function NextUI:CreateWindow(o)
+function Zentilfy:CreateWindow(o)
 	o = o or {}
 	if o.ToggleKey then self.ToggleKeys = { o.ToggleKey } end
 	if o.ToggleKeys then self.ToggleKeys = o.ToggleKeys end
@@ -3794,7 +3605,7 @@ function NextUI:CreateWindow(o)
 
 	local parent = (gethui and gethui()) or (pcall(function() return CoreGui.Name end) and CoreGui) or Players.LocalPlayer:WaitForChild("PlayerGui")
 	local gui = New("ScreenGui", {
-		Name = "NextUI", ResetOnSpawn = false, DisplayOrder = 2147483647,
+		Name = "Zentilfy", ResetOnSpawn = false, DisplayOrder = 2147483647,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true,
 	})
 	pcall(function() gui.OnTopOfCoreBlur = true end)
@@ -3804,7 +3615,7 @@ function NextUI:CreateWindow(o)
 	task.spawn(function()
 		while gui.Parent do
 			task.wait(6)
-			pcall(NextUI._Prune, NextUI)
+			pcall(Zentilfy._Prune, Zentilfy)
 		end
 	end)
 	setupTooltip(gui)
@@ -3878,12 +3689,12 @@ function NextUI:CreateWindow(o)
 			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.78), NumberSequenceKeypoint.new(1, 1) }),
 		}),
 	})
-	local logoText = Text(logoClip, TC(o.Title or o.Name or "NextUI"), {
+	local logoText = Text(logoClip, TC(o.Title or o.Name or "Zentilfy"), {
 		Position = UDim2.fromOffset(18, 0), Size = UDim2.new(1, -18, 1, 0), Font = o.LogoFont or T.FontBold,
 		TextSize = 22, TextColor3 = "$Accent",
 	})
 	New("UIStroke", { Color = "$Accent", Transparency = 0.8, Thickness = 1, Parent = logoText })
-	local logoFull = TC(o.Title or o.Name or "NextUI")
+	local logoFull = TC(o.Title or o.Name or "Zentilfy")
 	local logoImg = New("ImageLabel", {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(36, 36),
 		BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Visible = false, Parent = logoClip,
@@ -3985,7 +3796,7 @@ function NextUI:CreateWindow(o)
 		cbtn.MouseEnter:Connect(function() Tween(cbtn, { BackgroundTransparency = 0 }) Tween(cic, { [prop] = T.Text }) end)
 		cbtn.MouseLeave:Connect(function() Tween(cbtn, { BackgroundTransparency = 1 }) Tween(cic, { [prop] = T.Sub }) end)
 		cbtn.MouseButton1Click:Connect(function() setCollapsed(not collapsed) end)
-		table.insert(NextUI._tips, { label = cbtn, text = "Collapse Sidebar", cut = true })
+		table.insert(Zentilfy._tips, { label = cbtn, text = "Collapse Sidebar", cut = true })
 	end
 
 	local content = New("Frame", {
@@ -4098,7 +3909,7 @@ function NextUI:CreateWindow(o)
 		Tween(header, { Position = UDim2.fromOffset(w + 1, 0), Size = UDim2.new(1, -(w + 1), 0, 60) }, t)
 		Tween(content, { Position = UDim2.fromOffset(w + 1, 60), Size = UDim2.new(1, -(w + 1), 1, -84) }, t)
 		if collapsed then
-			logoText.Text = logoFull:match("^" .. utf8.charpattern) or "N"
+			logoText.Text = logoFull:match("^" .. utf8.charpattern) or "Z"
 			logoText.TextXAlignment = Enum.TextXAlignment.Center
 			logoText.Position = UDim2.fromOffset(0, 0)
 			logoText.Size = UDim2.fromScale(1, 1)
@@ -4200,7 +4011,7 @@ function NextUI:CreateWindow(o)
 		local ov = pickerOverlay
 		if not ov then return end
 		pickerOverlay = nil
-		NextUI._glassPaint = nil
+		Zentilfy._glassPaint = nil
 		local pop = ov:FindFirstChild("Popup")
 		local sc = pop and pop:FindFirstChildOfClass("UIScale")
 		if sc then Tween(sc, { Scale = 0.9 }, 0.1) end
@@ -4234,7 +4045,7 @@ function NextUI:CreateWindow(o)
 		for _, name in ipairs(ThemeOrder) do
 			local th = Themes[name]
 			if th then
-				local active = NextUI.ThemeName == name
+				local active = Zentilfy.ThemeName == name
 				slot = slot + 1
 				local item = New("TextButton", {
 					BackgroundColor3 = "$Hover", BackgroundTransparency = active and 0.35 or 1,
@@ -4258,13 +4069,13 @@ function NextUI:CreateWindow(o)
 				item.MouseEnter:Connect(function() if not active then Tween(item, { BackgroundTransparency = 0.6 }) end end)
 				item.MouseLeave:Connect(function() if not active then Tween(item, { BackgroundTransparency = 1 }) end end)
 				item.MouseButton1Click:Connect(function()
-					NextUI:SetTheme(name)
+					Zentilfy:SetTheme(name)
 					closePicker()
 				end)
 			end
 		end
 
-		NextUI:_CustomPanel(ov, closePicker, {})
+		Zentilfy:_CustomPanel(ov, closePicker, {})
 
 		local glassRow = New("TextButton", {
 			Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = "$Hover", BackgroundTransparency = 0.6,
@@ -4280,12 +4091,12 @@ function NextUI:CreateWindow(o)
 			AnchorPoint = Vector2.new(0, 0.5), Position = glassOn and UDim2.new(1, -16, 0.5, 0) or UDim2.new(0, 2, 0.5, 0),
 			Size = UDim2.fromOffset(14, 14), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 34, Parent = gTrack,
 		}, { Corner(7) })
-		NextUI._glassPaint = function()
+		Zentilfy._glassPaint = function()
 			if not gTrack.Parent then return end
 			Tween(gTrack, { BackgroundColor3 = glassOn and T.Accent or T.Off })
 			Tween(gKnob, { Position = glassOn and UDim2.new(1, -16, 0.5, 0) or UDim2.new(0, 2, 0.5, 0) })
 		end
-		glassRow.MouseButton1Click:Connect(function() NextUI:SetGlass(not glassOn) end)
+		glassRow.MouseButton1Click:Connect(function() Zentilfy:SetGlass(not glassOn) end)
 	end
 
 	local function openPanel(width, build)
@@ -4347,7 +4158,7 @@ function NextUI:CreateWindow(o)
 				if th then
 					slot = slot + 1
 					local item = New("TextButton", {
-						BackgroundColor3 = "$Hover", BackgroundTransparency = NextUI.ThemeName == name and 0.35 or 1,
+						BackgroundColor3 = "$Hover", BackgroundTransparency = Zentilfy.ThemeName == name and 0.35 or 1,
 						AutoButtonColor = false, Text = "", ZIndex = 32, LayoutOrder = slot, Parent = grid,
 					}, { Corner(6) })
 					local chips = New("Frame", {
@@ -4364,20 +4175,20 @@ function NextUI:CreateWindow(o)
 					Text(item, name, { Position = UDim2.fromOffset(58, 0), Size = UDim2.new(1, -86, 1, 0), ZIndex = 33 })
 					local check = Icon(item, "check", 14, "Accent", {
 						AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), ZIndex = 33,
-						ImageTransparency = NextUI.ThemeName == name and 0 or 1,
+						ImageTransparency = Zentilfy.ThemeName == name and 0 or 1,
 					})
 					items[name] = { btn = item, check = check }
-					item.MouseEnter:Connect(function() if NextUI.ThemeName ~= name then Tween(item, { BackgroundTransparency = 0.6 }) end end)
-					item.MouseLeave:Connect(function() if NextUI.ThemeName ~= name then Tween(item, { BackgroundTransparency = 1 }) end end)
-					item.MouseButton1Click:Connect(function() NextUI:SetTheme(name) end)
+					item.MouseEnter:Connect(function() if Zentilfy.ThemeName ~= name then Tween(item, { BackgroundTransparency = 0.6 }) end end)
+					item.MouseLeave:Connect(function() if Zentilfy.ThemeName ~= name then Tween(item, { BackgroundTransparency = 1 }) end end)
+					item.MouseButton1Click:Connect(function() Zentilfy:SetTheme(name) end)
 				end
 			end
 
-			NextUI:_CustomPanel(pop.Parent, nil, items)
+			Zentilfy:_CustomPanel(pop.Parent, nil, items)
 
 			local function paintThemes()
 				for name, it in pairs(items) do
-					local on = NextUI.ThemeName == name
+					local on = Zentilfy.ThemeName == name
 					Tween(it.btn, { BackgroundTransparency = on and 0.35 or 1 })
 					Tween(it.check, { ImageTransparency = on and 0 or 1 })
 				end
@@ -4385,18 +4196,18 @@ function NextUI:CreateWindow(o)
 
 			local paintAll
 			local pGlass = switchRow(pop, "layers", "Glass", 2, function() return glassOn end, function()
-				NextUI:SetGlass(not glassOn)
+				Zentilfy:SetGlass(not glassOn)
 			end)
-			local pBlur = switchRow(pop, "droplet", "Glass Blur", 3, function() return NextUI.GlassBlur ~= false end, function()
-				NextUI:SetGlassBlur(not (NextUI.GlassBlur ~= false))
+			local pBlur = switchRow(pop, "droplet", "Glass Blur", 3, function() return Zentilfy.GlassBlur ~= false end, function()
+				Zentilfy:SetGlassBlur(not (Zentilfy.GlassBlur ~= false))
 				paintAll()
 			end)
 			local pKeys = switchRow(pop, "keyboard", "Keybind List", 4, function()
-				local k = NextUI.KeybindList
+				local k = Zentilfy.KeybindList
 				return k ~= nil and not k._dead and k.Visible
 			end, function()
-				local k = NextUI.KeybindList
-				if k and not k._dead then k:Toggle() else NextUI:CreateKeybindList() end
+				local k = Zentilfy.KeybindList
+				if k and not k._dead then k:Toggle() else Zentilfy:CreateKeybindList() end
 				paintAll()
 			end)
 			paintAll = function()
@@ -4405,7 +4216,7 @@ function NextUI:CreateWindow(o)
 				pBlur()
 				pKeys()
 			end
-			NextUI._glassPaint = paintAll
+			Zentilfy._glassPaint = paintAll
 
 			local dc = New("TextButton", {
 				Size = UDim2.new(1, 0, 0, 34), BackgroundColor3 = "$Accent", BackgroundTransparency = 0.82,
@@ -4417,9 +4228,9 @@ function NextUI:CreateWindow(o)
 				local copy = setclipboard or toclipboard
 				if copy then
 					pcall(copy, "https://discord.gg/vzQ67zmmm")
-					NextUI:Success("Copied", "Discord invite copied to clipboard.")
+					Zentilfy:Success("Copied", "Discord invite copied to clipboard.")
 				else
-					NextUI:Warning("Not Supported", "Your executor has no setclipboard.")
+					Zentilfy:Warning("Not Supported", "Your executor has no setclipboard.")
 				end
 			end)
 		end)
@@ -4475,10 +4286,10 @@ function NextUI:CreateWindow(o)
 				end
 				local q = input.Text:lower():match("^%s*(.-)%s*$")
 				local n = 0
-				for _, e in ipairs(NextUI._index) do
+				for _, e in ipairs(Zentilfy._index) do
 					if e.ctx.win == win and e.frame.Parent then
 						local key = favKey(e)
-						local fav = NextUI.Favorites[key] == true
+						local fav = Zentilfy.Favorites[key] == true
 						local hay = (e.title .. " " .. tostring(e.desc or "")):lower()
 						local match = (q == "" and fav) or (q ~= "" and hay:find(q, 1, true) ~= nil)
 						if match and n < 60 then
@@ -4503,7 +4314,7 @@ function NextUI:CreateWindow(o)
 								ImageTransparency = fav and 0 or 0.4,
 							})
 							star.MouseButton1Click:Connect(function()
-								NextUI:ToggleFavorite(key)
+								Zentilfy:ToggleFavorite(key)
 								rebuild()
 							end)
 							b.MouseButton1Click:Connect(function() jumpTo(e) end)
@@ -4526,13 +4337,11 @@ function NextUI:CreateWindow(o)
 		control("palette", nextX, openPicker)
 		nextX = nextX - 32
 	end
-	local unusedSettings = nil
 	nextX = nextX - 32
-	local unused = nil
 	control("minus", -46, function() win:Toggle(false) end)
 	control("x", -14, function()
-		if NextUI:GetQuitSkip() then
-			NextUI:Destroy()
+		if Zentilfy:GetQuitSkip() then
+			Zentilfy:Destroy()
 			return
 		end
 		win:Dialog({
@@ -4541,8 +4350,8 @@ function NextUI:CreateWindow(o)
 			Check = { Title = "Don't ask again" },
 			Buttons = {
 				{ Title = "Quit", Primary = true, Callback = function(skip)
-					if skip then NextUI:SetQuitSkip(true) end
-					NextUI:Destroy()
+					if skip then Zentilfy:SetQuitSkip(true) end
+					Zentilfy:Destroy()
 				end },
 				{ Title = "Cancel" },
 			},
@@ -4563,7 +4372,7 @@ function NextUI:CreateWindow(o)
 			Tween(scale, { Scale = 1 }, 0.18)
 			task.delay(0.2, snapMain)
 		else
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			closePicker()
 			Tween(scale, { Scale = 0.94 }, 0.12)
 			task.delay(0.12, function() if not win.Visible then main.Visible = false end end)
@@ -4772,9 +4581,9 @@ function NextUI:CreateWindow(o)
 			results.Visible = q ~= ""
 			content:SetAttribute("Covered", results.Visible)
 			if q == "" then return end
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			local n = 0
-			for _, e in ipairs(NextUI._index) do
+			for _, e in ipairs(Zentilfy._index) do
 				if e.ctx.win == win and e.frame.Parent then
 					local hay = (e.title .. " " .. tostring(e.desc or "")):lower()
 					if hay:find(q, 1, true) then
@@ -4854,7 +4663,7 @@ function NextUI:CreateWindow(o)
 				end
 				return
 			end
-			if i.KeyCode == Enum.KeyCode.Slash and not gp and not UIS:GetFocusedTextBox() and not NextUI._listening then
+			if i.KeyCode == Enum.KeyCode.Slash and not gp and not UIS:GetFocusedTextBox() and not Zentilfy._listening then
 				swallowUntil = os.clock() + 0.25
 				searchBox:CaptureFocus()
 			end
@@ -4879,7 +4688,7 @@ function NextUI:CreateWindow(o)
 			headerTitle.Text = richEsc(TC(crumbTab))
 		end
 	end
-	NextUI:_AddPaint(renderCrumb, headerTitle)
+	Zentilfy:_AddPaint(renderCrumb, headerTitle)
 	local function setCrumb(tabName, secName)
 		crumbTab, crumbSec = tabName, secName
 		renderCrumb()
@@ -4904,7 +4713,7 @@ function NextUI:CreateWindow(o)
 	function win:SetSidebar(v) setCollapsed(v) end
 	function win:ToggleSidebar() setCollapsed(not collapsed) end
 
-	function win:AddWindow(a) return NextUI:AddWindow(a) end
+	function win:AddWindow(a) return Zentilfy:AddWindow(a) end
 	function win:IsSidebarCollapsed() return collapsed end
 
 	function win:AddCategory(name)
@@ -4959,7 +4768,7 @@ function NextUI:CreateWindow(o)
 
 		local expandedPos, expandedSize = label.Position, label.Size
 		local tipEntry = { label = btn, text = TC(name), cut = false }
-		table.insert(NextUI._tips, tipEntry)
+		table.insert(Zentilfy._tips, tipEntry)
 		local plainText = label.Text
 		local firstChar = (TC(name):match("^" .. utf8.charpattern) or "?"):upper()
 		local function applyCollapse(c)
@@ -5075,7 +4884,7 @@ function NextUI:CreateWindow(o)
 				b.MouseEnter:Connect(function() if tab._view ~= view then Tween(lbl, { TextColor3 = T.Text }, 0.1) end end)
 				b.MouseLeave:Connect(function() if tab._view ~= view then Tween(lbl, { TextColor3 = T.Sub }, 0.1) end end)
 				b.MouseButton1Click:Connect(function()
-					NextUI._toggleDrop(nil)
+					Zentilfy._toggleDrop(nil)
 					tab:Select(view)
 				end)
 				table.insert(barItems, { view = view, btn = b, label = lbl, icon = ic, line = line })
@@ -5101,7 +4910,7 @@ function NextUI:CreateWindow(o)
 					})
 					page.Position = UDim2.fromOffset(0, SUBH)
 					page.Size = UDim2.new(1, 0, 1, -SUBH)
-					NextUI:_AddPaint(paintBar, bar)
+					Zentilfy:_AddPaint(paintBar, bar)
 					if not noMain then
 						addBarItem(tab, (type(a) == "table" and a.MainName) or "Main", type(a) == "table" and a.MainIcon or nil)
 					end
@@ -5139,10 +4948,10 @@ function NextUI:CreateWindow(o)
 		end
 
 		btn.MouseButton1Click:Connect(function()
-			NextUI._toggleDrop(nil)
+			Zentilfy._toggleDrop(nil)
 			tab:Select()
 		end)
-		NextUI:_AddPaint(paint, btn)
+		Zentilfy:_AddPaint(paint, btn)
 
 		local counter = 0
 		local function createCard(co)
@@ -5194,7 +5003,7 @@ function NextUI:CreateWindow(o)
 					})
 					hit.MouseEnter:Connect(function() Tween(arrow, { ImageColor3 = T.Text }) end)
 					hit.MouseLeave:Connect(function() Tween(arrow, { ImageColor3 = T.Sub }) end)
-					hit.MouseButton1Click:Connect(function() setCollapsed(not NextUI.Flags[collapseKey]) end)
+					hit.MouseButton1Click:Connect(function() setCollapsed(not Zentilfy.Flags[collapseKey]) end)
 				end
 			end
 			local collapsed = false
@@ -5217,7 +5026,7 @@ function NextUI:CreateWindow(o)
 					v = v and true or false
 					local changed = v ~= collapsed
 					collapsed = v
-					NextUI.Flags[collapseKey] = v
+					Zentilfy.Flags[collapseKey] = v
 					local h = v and 0 or body.AbsoluteSize.Y
 					local rot = v and -90 or 0
 					if instant then
@@ -5242,7 +5051,7 @@ function NextUI:CreateWindow(o)
 				function sec:Expand() setCollapsed(false) end
 				function sec:ToggleCollapsed() setCollapsed(not collapsed) end
 				function sec:IsCollapsed() return collapsed end
-				NextUI.Options[collapseKey] = {
+				Zentilfy.Options[collapseKey] = {
 					Set = function(_, v) setCollapsed(v) end,
 					Get = function() return collapsed end,
 				}
@@ -5267,7 +5076,7 @@ function NextUI:CreateWindow(o)
 				function sec:Set(v, silent)
 					state = v and true or false
 					paint2()
-					if co.Flag then NextUI.Flags[co.Flag] = state end
+					if co.Flag then Zentilfy.Flags[co.Flag] = state end
 					if not silent then safe(co.Callback, state) end
 				end
 				function sec:Get() return state end
@@ -5275,10 +5084,10 @@ function NextUI:CreateWindow(o)
 					AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(collapsible and 58 or 70, 46),
 					BackgroundTransparency = 1, Text = "", ZIndex = 3, Parent = header2,
 				}).MouseButton1Click:Connect(function() sec:Set(not state) end)
-				NextUI:_AddPaint(paint2, header2)
+				Zentilfy:_AddPaint(paint2, header2)
 				if co.Flag then
-					NextUI.Flags[co.Flag] = false
-					NextUI.Options[co.Flag] = sec
+					Zentilfy.Flags[co.Flag] = false
+					Zentilfy.Options[co.Flag] = sec
 				end
 				sec:Set(co.Default or false, true)
 			end
@@ -5304,8 +5113,8 @@ function NextUI:CreateWindow(o)
 	end
 
 	connect(UIS.InputBegan, function(i)
-		if NextUI._listening or UIS:GetFocusedTextBox() then return end
-		for _, k in ipairs(NextUI.ToggleKeys) do
+		if Zentilfy._listening or UIS:GetFocusedTextBox() then return end
+		for _, k in ipairs(Zentilfy.ToggleKeys) do
 			if i.KeyCode == k then
 				win:Toggle()
 				return
@@ -5390,16 +5199,16 @@ local function panelParent()
 end
 
 local function panelGui()
-	local g = NextUI.PanelGui
+	local g = Zentilfy.PanelGui
 	if g and g.Parent then return g end
 	g = New("ScreenGui", {
-		Name = "NextUIWindows", ResetOnSpawn = false, DisplayOrder = 2147483646,
+		Name = "ZentilfyWindows", ResetOnSpawn = false, DisplayOrder = 2147483646,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true,
 	})
 	pcall(function() g.OnTopOfCoreBlur = true end)
 	if syn and syn.protect_gui then pcall(syn.protect_gui, g) end
 	g.Parent = panelParent()
-	NextUI.PanelGui = g
+	Zentilfy.PanelGui = g
 	return g
 end
 
@@ -5414,7 +5223,7 @@ end
 
 local liveFps = 60
 local function startLive()
-	local c = NextUI._liveConn
+	local c = Zentilfy._liveConn
 	if c and c.Connected then return end
 	local acc, frames = 0, 0
 	c = RunService.Heartbeat:Connect(function(dt)
@@ -5425,8 +5234,8 @@ local function startLive()
 			acc, frames = 0, 0
 		end
 	end)
-	NextUI._liveConn = c
-	table.insert(NextUI._conns, c)
+	Zentilfy._liveConn = c
+	table.insert(Zentilfy._conns, c)
 end
 
 local function liveValue(n)
@@ -5523,7 +5332,7 @@ local function applyMarkup(str, pass)
 	return str
 end
 
-function NextUI:AddWindow(o)
+function Zentilfy:AddWindow(o)
 	if type(o) ~= "table" then o = { Title = o } end
 	local gui = panelGui()
 	self._panels = self._panels or {}
@@ -5829,13 +5638,13 @@ function NextUI:AddWindow(o)
 	local function on(signal, fn)
 		local c = signal:Connect(fn)
 		table.insert(own, c)
-		table.insert(NextUI._conns, c)
+		table.insert(Zentilfy._conns, c)
 		return c
 	end
 
 	local function raise()
-		NextUI._panelZ = (NextUI._panelZ or 0) + 1
-		main.ZIndex = NextUI._panelZ
+		Zentilfy._panelZ = (Zentilfy._panelZ or 0) + 1
+		main.ZIndex = Zentilfy._panelZ
 	end
 
 	local function clamp()
@@ -5955,8 +5764,8 @@ function NextUI:AddWindow(o)
 		if self._dead then return end
 		self._dead = true
 		for _, c in ipairs(own) do pcall(function() c:Disconnect() end) end
-		for i, p in ipairs(NextUI._panels) do
-			if p == self then table.remove(NextUI._panels, i) break end
+		for i, p in ipairs(Zentilfy._panels) do
+			if p == self then table.remove(Zentilfy._panels, i) break end
 		end
 		main:Destroy()
 	end
@@ -5975,7 +5784,7 @@ function NextUI:AddWindow(o)
 		end)
 	end
 
-	NextUI:_AddPaint(refresh, main)
+	Zentilfy:_AddPaint(refresh, main)
 	task.spawn(function()
 		while not panel._dead and main:IsDescendantOf(game) do
 			task.wait(0.25)
@@ -5989,16 +5798,16 @@ function NextUI:AddWindow(o)
 end
 
 local function watermarkGui()
-	local g = NextUI.WatermarkGui
+	local g = Zentilfy.WatermarkGui
 	if g and g.Parent then return g end
 	g = New("ScreenGui", {
-		Name = "NextUIWatermark", ResetOnSpawn = false, DisplayOrder = 2147483640,
+		Name = "ZentilfyWatermark", ResetOnSpawn = false, DisplayOrder = 2147483640,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling, IgnoreGuiInset = true,
 	})
 	pcall(function() g.OnTopOfCoreBlur = true end)
 	if syn and syn.protect_gui then pcall(syn.protect_gui, g) end
 	g.Parent = panelParent()
-	NextUI.WatermarkGui = g
+	Zentilfy.WatermarkGui = g
 	return g
 end
 
@@ -6010,7 +5819,7 @@ local function placeWatermark(frame, corner, margin)
 	frame.Position = UDim2.new(right and 1 or 0, right and -margin or margin, bottom and 1 or 0, bottom and -margin or margin)
 end
 
-function NextUI:CreateWatermark(o)
+function Zentilfy:CreateWatermark(o)
 	if type(o) ~= "table" then o = { Title = o } end
 	if self.Watermark and not self.Watermark._dead then self.Watermark:Destroy() end
 
@@ -6057,7 +5866,7 @@ function NextUI:CreateWatermark(o)
 	end
 	setIcon(o.Icon)
 
-	local titleLabel = Text(root, TC(o.Title or "NextUI"), {
+	local titleLabel = Text(root, TC(o.Title or "Zentilfy"), {
 		AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.new(0, 0, 1, 0), Font = T.FontBold, TextSize = 13, LayoutOrder = 1,
 		Visible = o.Title ~= false,
 	})
@@ -6138,7 +5947,7 @@ function NextUI:CreateWatermark(o)
 	function wm:AddPlayer() return self:Add(nil, function() return Players.LocalPlayer and Players.LocalPlayer.DisplayName or "" end) end
 	function wm:AddFlag(name, flag)
 		return self:Add(name, function()
-			local v = NextUI.Flags[flag]
+			local v = Zentilfy.Flags[flag]
 			if type(v) == "boolean" then return v and "On" or "Off" end
 			return v
 		end)
@@ -6160,7 +5969,7 @@ function NextUI:CreateWatermark(o)
 		wm._dead = true
 		pcall(function() fpsConn:Disconnect() end)
 		root:Destroy()
-		if NextUI.Watermark == wm then NextUI.Watermark = nil end
+		if Zentilfy.Watermark == wm then Zentilfy.Watermark = nil end
 	end
 
 	local builtin = { FPS = wm.AddFPS, Ping = wm.AddPing, Time = wm.AddTime, Player = wm.AddPlayer }
@@ -6183,7 +5992,7 @@ function NextUI:CreateWatermark(o)
 	return wm
 end
 
-function NextUI:CreateKeybindList(o)
+function Zentilfy:CreateKeybindList(o)
 	if type(o) ~= "table" then o = {} end
 	if self.KeybindList and not self.KeybindList._dead then self.KeybindList:Destroy() end
 	self._keybinds = self._keybinds or {}
@@ -6234,7 +6043,7 @@ function NextUI:CreateKeybindList(o)
 	end
 
 	local function update()
-		local list = NextUI._keybinds
+		local list = Zentilfy._keybinds
 		for i = #list, 1, -1 do
 			local e = list[i]
 			if not e.frame:IsDescendantOf(game) then
@@ -6288,11 +6097,11 @@ function NextUI:CreateKeybindList(o)
 		if kl._dead then return end
 		kl._dead = true
 		root:Destroy()
-		if NextUI.KeybindList == kl then NextUI.KeybindList = nil end
+		if Zentilfy.KeybindList == kl then Zentilfy.KeybindList = nil end
 	end
 
 	connect(UIS.InputBegan, function(i, gp)
-		if gp or kl._dead or NextUI._listening or UIS:GetFocusedTextBox() then return end
+		if gp or kl._dead or Zentilfy._listening or UIS:GetFocusedTextBox() then return end
 		if bindMatch(i, key) then kl:Toggle() end
 	end)
 
@@ -6322,7 +6131,7 @@ local function decode(v)
 	return v
 end
 
-function NextUI:SaveConfig(name)
+function Zentilfy:SaveConfig(name)
 	if not writefile then return false end
 	local data = {}
 	for k, v in pairs(self.Flags) do
@@ -6336,9 +6145,9 @@ function NextUI:SaveConfig(name)
 	return ok
 end
 
-function NextUI:UpdateConfig(name) return self:SaveConfig(name) end
+function Zentilfy:UpdateConfig(name) return self:SaveConfig(name) end
 
-function NextUI:RefreshConfigs(select)
+function Zentilfy:RefreshConfigs(select)
 	local names = self:ListConfigs()
 	for _, dd in ipairs(self._configLists) do
 		pcall(function()
@@ -6351,7 +6160,7 @@ function NextUI:RefreshConfigs(select)
 	end
 end
 
-function NextUI:UniqueConfigName(base)
+function Zentilfy:UniqueConfigName(base)
 	local existing = {}
 	for _, n in ipairs(self:ListConfigs()) do existing[n:lower()] = true end
 	if not existing[base:lower()] then return base end
@@ -6360,7 +6169,7 @@ function NextUI:UniqueConfigName(base)
 	return base .. " (" .. i .. ")"
 end
 
-function NextUI:CreateConfig(name)
+function Zentilfy:CreateConfig(name)
 	name = tostring(name or ""):match("^%s*(.-)%s*$")
 	name = name:gsub("[^%w _%-]", "")
 	if name == "" then name = "Config" end
@@ -6369,7 +6178,7 @@ function NextUI:CreateConfig(name)
 	return nil
 end
 
-function NextUI:ListConfigs()
+function Zentilfy:ListConfigs()
 	local names = {}
 	if not (listfiles and isfolder) then return names end
 	pcall(function()
@@ -6384,7 +6193,7 @@ function NextUI:ListConfigs()
 	return names
 end
 
-function NextUI:DeleteConfig(name)
+function Zentilfy:DeleteConfig(name)
 	if not (delfile and isfile) then return false end
 	local path = self.ConfigFolder .. "/" .. name .. ".json"
 	if not isfile(path) then return false end
@@ -6393,7 +6202,7 @@ function NextUI:DeleteConfig(name)
 	return ok
 end
 
-function NextUI:LoadConfig(name)
+function Zentilfy:LoadConfig(name)
 	if not (readfile and isfile) then return false end
 	local path = self.ConfigFolder .. "/" .. name .. ".json"
 	if not isfile(path) then return false end
@@ -6406,9 +6215,9 @@ function NextUI:LoadConfig(name)
 	return true
 end
 
-NextUI.Favorites = NextUI.Favorites or {}
+Zentilfy.Favorites = Zentilfy.Favorites or {}
 
-function NextUI:LoadFavorites()
+function Zentilfy:LoadFavorites()
 	self.Favorites = {}
 	if not (readfile and isfile) then return end
 	pcall(function()
@@ -6422,7 +6231,7 @@ function NextUI:LoadFavorites()
 	end)
 end
 
-function NextUI:SaveFavorites()
+function Zentilfy:SaveFavorites()
 	if not writefile then return end
 	local list = {}
 	for k in pairs(self.Favorites) do table.insert(list, k) end
@@ -6433,17 +6242,17 @@ function NextUI:SaveFavorites()
 	pcall(writefile, self.ConfigFolder .. "/favorites.json", HttpService:JSONEncode(list))
 end
 
-function NextUI:IsFavorite(key)
+function Zentilfy:IsFavorite(key)
 	return self.Favorites[key] == true
 end
 
-function NextUI:ToggleFavorite(key)
+function Zentilfy:ToggleFavorite(key)
 	if self.Favorites[key] then self.Favorites[key] = nil else self.Favorites[key] = true end
 	self:SaveFavorites()
 	return self.Favorites[key] == true
 end
 
-function NextUI:GetQuitSkip()
+function Zentilfy:GetQuitSkip()
 	if not (readfile and isfile) then return false end
 	local path = self.ConfigFolder .. "/quit-confirm.json"
 	local ok, res = pcall(function()
@@ -6453,7 +6262,7 @@ function NextUI:GetQuitSkip()
 	return ok and res == true
 end
 
-function NextUI:SetQuitSkip(v)
+function Zentilfy:SetQuitSkip(v)
 	if not writefile then return false end
 	pcall(function()
 		if makefolder and isfolder and not isfolder(self.ConfigFolder) then makefolder(self.ConfigFolder) end
@@ -6461,7 +6270,7 @@ function NextUI:SetQuitSkip(v)
 	return (pcall(writefile, self.ConfigFolder .. "/quit-confirm.json", v and "true" or "false"))
 end
 
-function NextUI:Destroy()
+function Zentilfy:Destroy()
 	for _, c in ipairs(self._conns) do pcall(function() c:Disconnect() end) end
 	self._glass, self._glassLayers, self.Windows = {}, {}, {}
 	updateBlur()
@@ -6478,20 +6287,15 @@ function NextUI:Destroy()
 		self.KeybindList = nil
 	end
 	self._keybinds = {}
-	if self.KeybindList then
-		self.KeybindList._dead = true
-		self.KeybindList = nil
-	end
-	self._keybinds = {}
 	self.PanelGui, self._panels, self._panelZ = nil, {}, 0
 	if Notify then pcall(function() Notify:Destroy() end) end
-	genv.NextUI = nil
+	genv.Zentilfy = nil
 end
 
-NextUI:LoadFavorites()
-genv.NextUI = NextUI
+Zentilfy:LoadFavorites()
+genv.Zentilfy = Zentilfy
 
-warn("[NEXT DEVELOPMENT] NextUI Loaded ~ Library v" .. NextUI.Version)
-warn("[NEXT DEVELOPMENT] UI by Next Development ~ diser.me/next")
+warn("[ZENTILFY] Zentilfy Loaded ~ Library v" .. Zentilfy.Version)
+warn("[ZENTILFY] UI by aerobaaahh")
 
-return NextUI
+return Zentilfy
